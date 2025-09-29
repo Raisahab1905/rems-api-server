@@ -1,0 +1,24 @@
+ name: rems-api-server
+ labels:
+ app: rems-api-server
+
+ annotations:
+   konghq.com/protocols: https
+   konghq.com/https-redirect-status-code: "301"
+
+ parentRefs:
+  - name: kong
+    namespace: default
+    
+ hostnames:
+  - rems-api.k8s.opstree.dev
+
+ rules:
+  - matches:
+      - path:
+          type: PathPrefix
+          value: /
+    backendRefs:
+      - name: rems-api-rems-api-server-svc
+        kind: Service
+        port: 80

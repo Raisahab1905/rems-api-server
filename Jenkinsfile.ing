@@ -1,0 +1,30 @@
+pipeline {
+  agent any
+
+  stages {
+    stage('Checkout code') {
+      steps {
+        checkout scm
+      }
+    }
+
+    stage("Add Helm repo") {
+      steps {
+        sh "helm repo add ot-helm https://ot-container-kit.github.io/helm-charts"
+        sh "helm repo update"
+      }
+    }
+
+    stage("Deploy Helm chart") {
+      steps {
+        sh """
+          helm upgrade rems-api-ingress ot-helm/ingress-management \
+          -f rems-api-ingress.yaml \
+          --namespace rems \
+          --install --atomic --wait --timeout 10m \
+          --force
+        """
+      }
+    }
+  }
+}
