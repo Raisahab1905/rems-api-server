@@ -320,7 +320,7 @@ GET /api/v1/{application_group}/{service_name}
 ## Important Notes
 - **CORS**: Open to all origins for development
 - **Time Windows**: Most Prometheus calls query the last 5 minutes with configurable `step`
-- **Data Model**: `ApplicationGroup.emmail` field name is intentionally spelled as in the data model
+- **Data Model**: `ApplicationGroup.email` field name is intentionally spelled as in the data model
 - **API Documentation**: Available at `http://localhost:8000/docs` when running
 
 ## Production Deployment
